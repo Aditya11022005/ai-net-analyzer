@@ -1,0 +1,12 @@
+scapy
+flask
+chart.js
+python-whois
+customtkinter
+pandas
+matplotlib
+requests
+jinja2
+scikit-learn
+pymupdf
+reportlab

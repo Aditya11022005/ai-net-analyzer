@@ -1,0 +1,13 @@
+2026-04-20 07:36:05,201 - INFO - Scan Input: 127.0.0.1 | Duration: 0s | Status: Failed | Error: No hosts found
+2026-04-20 07:51:47,270 - INFO - NumExpr defaulting to 8 threads.
+2026-04-20 07:52:20,981 - INFO - Scan Input: 192.168.0.199 | Duration: 0.03s | Status: Success | Error: None
+2026-04-20 07:53:57,806 - INFO - NumExpr defaulting to 8 threads.
+2026-04-20 07:53:57,933 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2026-04-20 07:53:57,933 - INFO - [33mPress CTRL+C to quit[0m
+2026-04-20 07:53:57,938 - INFO -  * Restarting with watchdog (inotify)
+2026-04-20 07:53:58,918 - INFO - NumExpr defaulting to 8 threads.
+2026-04-20 07:53:59,039 - WARNING -  * Debugger is active!
+2026-04-20 07:53:59,043 - INFO -  * Debugger PIN: 119-934-986
+2026-04-20 08:21:51,508 - INFO - NumExpr defaulting to 8 threads.
+2026-04-20 08:21:51,667 - INFO - Scan Input: 127.0.0.1 | Duration: 0.0s | Status: Success | Error: None

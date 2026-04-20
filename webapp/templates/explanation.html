@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="hero-card" style="background: linear-gradient(135deg, #0d9488, #2563eb);">
+    <h1 style="margin: 0;">Device Intelligence: {{ host.ip }}</h1>
+    <p>{{ host.hostname }} | {{ host.device_type }}</p>
+</div>
+
+<div class="stats-grid">
+    <div class="stat-card">
+        <div style="color: var(--text-dim);">Risk Assessment</div>
+        <div class="stat-val badge-{{ host.risk_level.lower() }}">{{ host.risk_level }}</div>
+    </div>
+    <div class="stat-card">
+        <div style="color: var(--text-dim);">Latency / Connectivity</div>
+        <div class="stat-val" style="color: var(--accent-teal);">{{ host.latency or 'N/A' }}</div>
+    </div>
+</div>
+
+{% if host.dns_analysis %}
+<div class="stat-card" style="margin-top: 2rem;">
+    <h3>Domain Intelligence (Advanced)</h3>
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+        <div>
+            <h4>Server Environment</h4>
+            <p><strong>Server:</strong> {{ host.dns_analysis.server_info.server }}</p>
+            <p><strong>Tech:</strong> {{ host.dns_analysis.server_info.tech }}</p>
+        </div>
+        {% if host.dns_analysis.whois %}
+        <div>
+            <h4>WHOIS Registration</h4>
+            <p><strong>Registrar:</strong> {{ host.dns_analysis.whois.registrar }}</p>
+            <p><strong>Created:</strong> {{ host.dns_analysis.whois.creation_date }}</p>
+        </div>
+        {% endif %}
+    </div>
+    {% if host.dns_analysis.subdomains %}
+    <h4 style="margin-top: 1rem;">Subdomains Discovered</h4>
+    <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+        {% for sub in host.dns_analysis.subdomains %}
+        <span class="badge" style="background: #1e293b; font-size: 0.7rem;">{{ sub.subdomain }}</span>
+        {% endfor %}
+    </div>
+    {% endif %}
+</div>
+{% endif %}
+
+<div class="stat-card">
+    <h3>NetScan Intelligence Technical Breakdown</h3>
+    <p style="font-size: 1.1rem;">{{ host.insight_summary }}</p>
+    
+    <hr style="border: 0; border-top: 1px solid rgba(255,255,255,0.1); margin: 2rem 0;">
+    
+    <h3>Service Explanations</h3>
+    {% for expl in host.ai_explanations %}
+    <div style="margin-bottom: 2rem; border-left: 4px solid var(--primary); padding-left: 1rem;">
+        <h4 style="color: var(--accent-teal);">Port {{ expl.port }}</h4>
+        <p>{{ expl.summary }}</p>
+        <span style="font-size: 0.8rem; color: var(--text-dim);">Reference: {{ expl.source }}</span>
+    </div>
+    {% endfor %}
+</div>
+
+<div style="margin-top: 2rem;">
+    <a href="/" style="color: var(--primary); text-decoration: none;">&larr; Back to Dashboard</a>
+</div>
+{% endblock %}

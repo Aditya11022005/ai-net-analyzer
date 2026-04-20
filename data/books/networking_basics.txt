@@ -1,0 +1,59 @@
+NetScan Intelligence Network Handbook
+
+1. IP Address:
+An Internet Protocol (IP) address is a numerical label assigned to each device connected to a computer network. 
+It serves to identify the host and provide a location for routing. 
+IPv4 uses 32-bit addresses (e.g., 192.168.1.1), while IPv6 uses 128-bit addresses for billions of unique combinations.
+
+2. OSI Model (7 Layers):
+The Open Systems Interconnection (OSI) model characterizes and standardizes the communication functions of a computing system:
+- Layer 1 (Physical): Bit stream, physical medium (cables, hubs).
+- Layer 2 (Data Link): Frames, physical addressing (MAC addresses, switches, ARP).
+- Layer 3 (Network): Packets, logical addressing, routing (IP, ICMP).
+- Layer 4 (Transport): Segments, end-to-end communication (TCP, UDP).
+- Layer 5 (Session): Management of sessions between applications.
+- Layer 6 (Presentation): Data representation and encryption (SSL/TLS).
+- Layer 7 (Application): High-level APIs (HTTP, FTP, SSH, DNS).
+
+3. TCP vs UDP:
+- TCP (Transmission Control Protocol): Connection-oriented, reliable, ensures data arrives in order (Three-way handshake). Used for Web (HTTP), Email (SMTP), and File transfer (FTP).
+- UDP (User Datagram Protocol): Connectionless, faster but unreliable, used for real-time services like DNS, Streaming, and Gaming.
+
+4. Port Scanning:
+Port scanning identifies open ports and services on a host. 
+Common states are 'Open' (accepting connections), 'Closed' (denying connections), or 'Filtered' (blocked by a firewall).
+
+5. Common Protocols & Ports:
+- Port 20/21: FTP (File Transfer Protocol)
+- Port 22: SSH (Secure Shell for remote login)
+- Port 23: Telnet (Insecure remote login)
+- Port 25: SMTP (Simple Mail Transfer Protocol)
+- Port 53: DNS (Domain Name System - translates names to IPs)
+- Port 80: HTTP (Hypertext Transfer Protocol)
+- Port 443: HTTPS (HTTP Secure - encrypted web traffic)
+- Port 3306: MySQL Database
+- Port 3389: RDP (Remote Desktop Protocol)
+
+6. Firewall:
+A security system that monitors and controls network traffic based on security rules. 
+It acts as a gateway between internal and external networks to prevent unauthorized access.
+
+7. MAC Address:
+A Media Access Control address is a unique identifier assigned to a network interface controller (NIC) at the time of manufacture. 
+It is a Layer 2 address used for communication within a local segment.
+The first three bytes of a MAC address are the OUI (Organizationally Unique Identifier) which identifies the manufacturer.
+
+8. Detailed Service Guides:
+- FTP (File Transfer Protocol - Ports 20, 21): Used for transferring files between a client and server. Note: Standard FTP is insecure as it sends passwords in plain text.
+- SMTP (Simple Mail Transfer Protocol - Port 25): The standard protocol for sending emails across the Internet. 
+- SMB/Samba (Server Message Block - Port 445): Used for shared access to files, printers, and serial ports between nodes on a network. Widely used in Windows environments for file sharing.
+
+9. MAC OUI & Vendor Discovery:
+The first 24 bits (3 bytes) of a MAC address are known as the OUI (Organizationally Unique Identifier). This code is assigned by the IEEE to manufacturers like Apple (00:03:93), Cisco (00:00:0C), and Intel. NetScan Intelligence uses an offline OUI database to map these addresses to real-world companies, allowing us to identify the hardware manufacturer of any discovered device.
+
+10. Web Server Technology:
+Web servers are programs that use HTTP (Hypertext Transfer Protocol) to serve files to users.
+- Apache: One of the oldest and most reliable web servers.
+- Nginx: High-performance server often used as a reverse proxy or load balancer.
+- Microsoft IIS: Specialized for Windows server environments.
+NetScan Intelligence scans these servers by analyzing port 80/443 and grabbing 'HTTP Headers' to identify the exact software and version being used.

@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="hero-card" style="background: linear-gradient(135deg, #7c3aed, #db2777);">
+    <h2 style="margin-top:0;">NetScan Intelligence Research Laboratory</h2>
+    <p>Knowledge Assistant based on local networking library.</p>
+</div>
+
+<div class="scan-box">
+    <h3>Ask a Question</h3>
+    <form action="/ask_ai" method="POST">
+        <input type="text" name="query" value="{{ answer.question }}" style="width: 70%;" required>
+        <button type="submit">Research</button>
+    </form>
+</div>
+
+<div class="stat-card">
+    <h1 style="color: var(--primary);">{{ answer.question }}</h1>
+    <hr style="border: 0; border-top: 1px solid rgba(255,255,255,0.1); margin: 2rem 0;">
+    
+    <h3>Detailed Explanation</h3>
+    <p style="font-size: 1.1rem; line-height: 1.6; color: var(--text-main);">
+        {{ answer.explanation }}
+    </p>
+
+    <div style="background: rgba(0,0,0,0.2); padding: 1.5rem; border-radius: 0.5rem; margin-top: 2rem;">
+        <h4 style="margin-top: 0;">Summary</h4>
+        <p>{{ answer.summary }}</p>
+    </div>
+
+    <div style="display: flex; gap: 2rem; margin-top: 2rem; color: var(--text-dim); font-size: 0.9rem;">
+        <div><strong>Source Material:</strong> {{ answer.source }}</div>
+        <div><strong>Confidence Score:</strong> {{ answer.confidence }}%</div>
+    </div>
+</div>
+
+<div style="margin-top: 2rem;">
+    <a href="/" style="color: var(--primary); text-decoration: none;">&larr; Back to Dashboard</a>
+</div>
+{% endblock %}

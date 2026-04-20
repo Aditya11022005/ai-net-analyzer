@@ -1,0 +1,178 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="hero-card">
+    <h2 style="margin-top:0;">Welcome to NetScan Intelligence Dashboard</h2>
+    <p>Discover hosts and analyze services on your authorized network range. Insights are generated locally using the RAAG rule engine.</p>
+</div>
+
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-val">{{ alive_count }}</div>
+        <div style="color: var(--text-dim);">Live Hosts</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-val" style="color: var(--accent-teal);">{{ new_hosts }}</div>
+        <div style="color: var(--text-dim);">New Hosts</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-val" style="color: var(--accent-red);">{{ high_risk }}</div>
+        <div style="color: var(--text-dim);">High Risk</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-val" style="color: var(--primary);">{{ results|length }}</div>
+        <div style="color: var(--text-dim);">Total Scanned</div>
+    </div>
+</div>
+
+<div class="scan-box">
+    <h3>New Scan & Research</h3>
+    <form action="/scan" method="POST" style="margin-bottom: 2rem;">
+        <input type="text" name="target" placeholder="192.168.1.0/24" style="width: 300px;" required>
+        <select name="mode">
+            <option value="fast">Fast Scan</option>
+            <option value="common" selected>Common Ports</option>
+        </select>
+        <button type="submit">Start Insight Scan</button>
+    </form>
+    
+    <div style="border-top: 1px solid rgba(255,255,255,0.1); padding-top: 1rem;">
+        <h4 style="margin-top: 0; color: var(--text-dim);">Research Suggestions</h4>
+        {% for sug in suggestions %}
+        <form action="/ask_ai" method="POST" style="display: inline-block;">
+            <input type="hidden" name="query" value="{{ sug }}">
+            <button type="submit" style="background: rgba(255,255,255,0.05); color: var(--primary); font-size: 0.8rem; margin: 4px;">{{ sug }}</button>
+        </form>
+        {% endfor %}
+    </div>
+</div>
+
+{% if results %}
+<div style="display: grid; grid-template-columns: 2fr 1fr; gap: 2rem; margin-top: 2rem;">
+    <div>
+        <h3>Discovery Results</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Host Info</th>
+                    <th>Device Type</th>
+                    <th>Risk</th>
+                    <th>Ports</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for host in results %}
+                <tr>
+                    <td>
+                        <div style="font-weight: 600;"><a href="/explain/{{ host.ip }}" style="color: var(--text-main); text-decoration: none;">{{ host.ip }} &rarr;</a></div>
+                        <div style="font-size: 0.8rem; color: var(--text-dim);">{{ host.hostname }}</div>
+                        {% if host.change_flag == 'New' %}
+                        <span class="badge" style="background: #1e40af; color: #93c5fd; font-size: 0.6rem;">NEW DEVICE</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        {{ host.device_type }}
+                        <div style="font-size: 0.7rem; color: var(--text-dim);">{{ host.vendor }}</div>
+                    </td>
+                    <td>
+                        <span class="badge badge-{{ host.risk_level.lower() }}">{{ host.risk_level }}</span>
+                    </td>
+                    <td>
+                        {% for p in host.ports %}
+                        <span style="font-size: 0.75rem; background: rgba(255,255,255,0.05); padding: 2px 5px; border-radius: 4px;">{{ p.port }}</span>
+                        {% endfor %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        
+        <div style="margin-top: 2rem;">
+            <h3>NetScan Intelligence Summaries</h3>
+            {% for host in results %}
+            <div class="stat-card" style="margin-bottom: 1rem;">
+                <h4 style="margin: 0; color: var(--primary);">{{ host.ip }}</h4>
+                <p style="font-size: 0.9rem; line-height: 1.4;">{{ host.insight_summary }}</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <div>
+        <h3>Port Distribution</h3>
+        <div class="chart-container">
+            <canvas id="portChart"></canvas>
+        </div>
+        
+        <div class="stat-card" style="margin-top: 2rem;">
+            <h3>Quick Actions</h3>
+            <a href="/report/pdf" target="_blank" style="display:block; text-align:center; padding: 10px; background: var(--accent-teal); color: white; text-decoration: none; border-radius: 5px; font-weight: bold; margin-bottom: 1rem;">View PDF/Print Report</a>
+            <button onclick="exportData('json')" style="width: 100%; margin-bottom: 0.5rem; background: #334155;">Export JSON</button>
+            <button onclick="exportData('csv')" style="width: 100%; background: #334155;">Export CSV</button>
+        </div>
+
+        <div style="margin-top: 2rem;">
+            <h3>Vendor Share</h3>
+            <div class="chart-container">
+                <canvas id="vendorChart"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const portData = JSON.parse('{{ port_counts | safe }}');
+    const vendorData = JSON.parse('{{ vendor_counts | safe }}');
+    const labels = Object.keys(portData).map(p => 'Port ' + p);
+    const values = Object.values(portData);
+
+    const ctx = document.getElementById('portChart').getContext('2d');
+    new Chart(ctx, {
+        type: 'doughnut',
+        data: {
+            labels: labels,
+            datasets: [{
+                data: values,
+                backgroundColor: ['#6366f1', '#a855f7', '#14b8a6', '#f59e0b', '#ef4444', '#10b981'],
+                borderWidth: 0
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: { position: 'bottom', labels: { color: '#94a3b8' } }
+            }
+        }
+    });
+
+    const vtx = document.getElementById('vendorChart').getContext('2d');
+    new Chart(vtx, {
+        type: 'bar',
+        data: {
+            labels: Object.keys(vendorData),
+            datasets: [{
+                label: 'Devices',
+                data: Object.values(vendorData),
+                backgroundColor: '#a855f7'
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+                y: { beginAtZero: true, grid: { color: 'rgba(255,255,255,0.05)' }, ticks: { color: '#94a3b8' } },
+                x: { ticks: { color: '#94a3b8' } }
+            },
+            plugins: { legend: { display: false } }
+        }
+    });
+
+    function exportData(fmt) {
+        fetch('/export/' + fmt)
+            .then(r => r.json())
+            .then(data => alert('Exported to: ' + data.path));
+    }
+</script>
+{% endif %}
+{% endblock %}

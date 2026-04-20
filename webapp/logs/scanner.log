@@ -1,0 +1,13 @@
+2026-04-20 08:22:07,816 - INFO - NumExpr defaulting to 8 threads.
+2026-04-20 08:22:08,095 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2026-04-20 08:22:08,095 - INFO - [33mPress CTRL+C to quit[0m
+2026-04-20 08:22:08,098 - INFO -  * Restarting with watchdog (inotify)
+2026-04-20 08:22:09,188 - INFO - NumExpr defaulting to 8 threads.
+2026-04-20 08:22:09,342 - WARNING -  * Debugger is active!
+2026-04-20 08:22:09,343 - INFO -  * Debugger PIN: 119-934-986
+2026-04-20 08:22:38,274 - INFO - 127.0.0.1 - - [20/Apr/2026 08:22:38] "GET / HTTP/1.1" 200 -
+2026-04-20 08:22:38,318 - INFO - 127.0.0.1 - - [20/Apr/2026 08:22:38] "GET /static/css/style.css HTTP/1.1" 200 -
+2026-04-20 08:22:38,512 - INFO - 127.0.0.1 - - [20/Apr/2026 08:22:38] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2026-04-20 08:22:54,571 - INFO - 127.0.0.1 - - [20/Apr/2026 08:22:54] "POST /ask_ai HTTP/1.1" 200 -
+2026-04-20 08:22:54,598 - INFO - 127.0.0.1 - - [20/Apr/2026 08:22:54] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -

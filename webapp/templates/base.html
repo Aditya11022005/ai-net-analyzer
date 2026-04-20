@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NetScan Intelligence | Network Scanner</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <nav class="navbar">
+        <h1 style="font-size: 1.5rem; margin: 0;">NetScan Intelligence <span style="font-weight: normal; color: var(--text-dim);">Network Scanner</span></h1>
+    </nav>
+    <div class="container">
+        {% block content %}{% endblock %}
+    </div>
+    <div style="text-align: center; padding: 2rem; color: var(--text-dim); font-size: 0.8rem;">
+        &copy; 2024 NetScan Intelligence System | Developed by Aditya Pande, Uday Sutar, Kushal Thakkar
+    </div>
+</body>
+</html>
