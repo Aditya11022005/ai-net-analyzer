@@ -42,4 +42,4 @@ NetScan Intelligence is a comprehensive network scanning and analysis tool desig
 This tool is strictly for **authorized educational use only**. Do not use it on networks you do not own or have explicit permission to scan. It does not contain any exploitation or malicious capabilities.
 
 ---
-**Developer Credits**: Aditya Pande, Uday Sutar, Kushal Thakkar
+**Developer Credits**: Kushal Thakkar,Aditya Pande, Uday Sutar
